@@ -47,6 +47,8 @@ talking-video-visual-aid/
 
 - 推荐：`git clone https://github.com/Suchengxin1/talking-video-visual-aid.git`，以后更新在目录里 `git pull` 一次就是最新版（不用再等新 zip）
 - 或在仓库页点 **Code → Download ZIP** 解压
+- **最新版直链**（永远指向 main 最新，不用管版本号）：`https://github.com/Suchengxin1/talking-video-visual-aid/archive/refs/heads/main.zip`
+  （浏览器下载或 `curl -L -o talking-video-visual-aid.zip` 都行；解压出来文件夹叫 `talking-video-visual-aid-main`，**改回 `talking-video-visual-aid`**）
 - 或者直接把地址发给你的 AI：「这是口播视频画面包装的技能包，地址是 https://github.com/Suchengxin1/talking-video-visual-aid 。你把它下载下来，照着里面的《先读我-给你的AI.md》帮我装好。」配套的剪辑包是 https://github.com/Suchengxin1/talking-video-post ，一起下。
 
 ## 安装（两步，只做一次）
