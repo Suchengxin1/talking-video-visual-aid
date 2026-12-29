@@ -1,5 +1,10 @@
 # 更新记录
 
+## v1.3（公开版）— 2026-12-29
+- 新增 `scripts/compose_anim.py`：把多段整帧动画面板（缩窗 / 全屏 B-roll）按 `START=片段.mp4` 一次叠回母版（ffmpeg overlay + enable 时间窗），音频 `-c:a copy`；段间重叠会报错
+- 定位：`package_finished_video.py` 只吃静帧 cutaways；**动画面板多段叠加以前要自己写 ffmpeg filter，现在一条命令**
+- 实测：Day7 母版前 21 秒 + p1/p2 两段，21 秒合成 20.8 秒；4s/10s 缩窗正常、18s 回母版、aac 音轨保留
+
 ## v1.2（公开版）— 2026-12-29
 - 上 GitHub 公开：README / 先读我 补仓库地址、`git clone` 拿法、三个配套包的链接
 

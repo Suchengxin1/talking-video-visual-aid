@@ -26,6 +26,7 @@
 | `scripts/render_visual_aid.py` | 主脚本：进度条 + 卡片 |
 | `scripts/render_cutaway.py` | 缩窗展示（面板放静态图） |
 | `scripts/render_cutaway_anim.py` | 缩窗展示（面板放逐帧动画，需写 scene） |
+| `scripts/compose_anim.py` | 多段动画面板按时间一次叠回母版（`--seg "START=片段.mp4"`，叠完再烧字幕） |
 | `scripts/panel_lib.py` + `panel_scene.py` | **面板模板**：填 JSON 就出的 5 种缩窗面板（编号步骤 / 清单 / 胶囊 / 截图卡 / 大数字），不用写代码 |
 | `scripts/package_finished_video.py` | 一条龙：缩窗 → 字幕 → 封面 → 进度条卡片 → 体检（需 `talking-video-post`） |
 | `scripts/check_av_offset.py` / `assemble_blocks.py` / `frame_timing.py` | 音画偏差抽查 / 分段拼装 / 帧时间表 |

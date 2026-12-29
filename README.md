@@ -1,6 +1,6 @@
 # talking-video-visual-aid · 口播画面包装
 
-**v1.2 公开版 · Windows · 全程本地跑，不联网 · 不花一分钱**
+**v1.3 公开版 · Windows · 全程本地跑，不联网 · 不花一分钱**
 
 > **第一次用？** 先看 [《先读我-给你的AI.md》](./先读我-给你的AI.md)：把这个文件夹的路径丢给你的 AI 助手，让它照着装、照着跑。
 > 配套包：[`talking-video-post`](https://github.com/Suchengxin1/talking-video-post)（剪停顿 / 变速 / 降噪 / 字幕 / 封面）和 [`talking-video-data-anim`](https://github.com/Suchengxin1/talking-video-data-anim)（会动的数据动画），三个包放同级目录。
@@ -94,6 +94,28 @@ python scripts\render_cutaway_anim.py --input "原片.mp4" --scene examples\scen
   --start 10 --duration 12 --title "面板标题" --out "段.mp4" --peek 0.5,4.0,9.0
 ```
 
+## 多段动画面板：叠回时间轴（`compose_anim.py`）
+
+动画面板是**整帧**视频（口播缩进右下小窗），直接盖在母版上会把底部字幕一起盖掉。顺序必须是：
+
+```bat
+:: 1) 渲每一段缩窗动画面板（--start 是成片时间，记下来）
+python scripts\render_cutaway_anim.py --input "原片.mp4" --scene scripts\panel_scene.py ^
+  --scene-config panels.json --scene-id p1 --start 22.05 --duration 8.5 --title "面板标题" --out out\p1.mp4
+
+:: 2) 所有段一次叠回母版（未烧字幕的 A 版）；每段结束 = START + 片段时长
+python scripts\compose_anim.py --base "A版.mp4" ^
+  --seg "22.05=out\p1.mp4" --seg "31.20=out\p2.mp4" --out "叠好-未烧字幕.mp4"
+
+:: 3) 烧字幕（字幕压在缩窗画面之上）→ 最后烧进度条/卡片
+python ..\talking-video-post\scripts\captions_cover.py "叠好-未烧字幕.mp4" --srt 转写.srt --seg 断句稿.txt --per-line --title "封面标题" --day 78
+python scripts\render_visual_aid.py --input "叠好-未烧字幕-字幕版.mp4" --config cfg.json --output "成片.mp4"
+```
+
+- 片段要同尺寸同 fps（`render_cutaway_anim.py` 的输出默认 1080×1920 / 30fps）；段与段不要重叠（脚本会查）。
+- 音频直接拷母版那条，不重编码；片段是无声的。
+- 静帧图片卡的 `cutaways` 不用这个脚本，走 `render_cutaway.py` / `package_finished_video.py` 即可。
+
 ## 三条最容易踩的坑
 
 - **缩窗必须在烧字幕之前**：已烧字幕的成片再缩窗，字幕会跟着缩进小窗。
@@ -102,6 +124,7 @@ python scripts\render_cutaway_anim.py --input "原片.mp4" --scene examples\scen
 
 ## 版本
 
+v1.3（公开版）· 2026-12-29 新增 `compose_anim.py`：多段动画面板一次叠回母版（叠完再烧字幕，字幕压在缩窗之上）
 v1.2（公开版）· 2026-12-29 上 GitHub 公开；README/先读我 补仓库地址与配套包链接
 v1.1（公开版）· 2026-12-29 加「面板模板」`panel_lib.py`：5 种缩窗面板（编号步骤 / 清单 / 胶囊 / 截图卡 / 大数字）填 JSON 就出，`render_cutaway_anim.py` 新增 `--scene-config / --scene-id`
 v1.0（公开版）· 2026-12-29 首次公开：章节进度条 / 辅助卡片（text·image·compare·stat）/ 缩窗（静态图 + 动态面板）/ 音画同步 / 分段渲染

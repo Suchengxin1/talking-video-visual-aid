@@ -117,6 +117,19 @@ python scripts/render_cutaway_anim.py --input "<源视频.mp4>" --scene scripts/
 - 拼装用 `scripts/assemble_blocks.py --source "<包装前母版.mp4>" --blocks "A.mp4;B.mp4" --out "<成片.mp4>"`：视频流拷贝拼，音频从母版整条重做 loudnorm。**不能**把各段直接 `-c copy` 拼（响度不齐、接缝插静音）。
 - 开了 `motion.sfx`（卡片提示音）时不要分段，音效混在段音频里会被换掉。
 
+### 多段动画面板叠回母版（`compose_anim.py`）
+
+`render_cutaway_anim.py` 每段单独渲成**整帧**无声 mp4；多段叠回时间轴用 `compose_anim.py`，一次 ffmpeg 合成：
+
+```bash
+python scripts/compose_anim.py --base "<剪好、未烧字幕的 A 版.mp4>" \
+  --seg "22.05=out/p1.mp4" --seg "31.20=out/p2.mp4" --out "叠好-未烧字幕.mp4"
+```
+
+- `START` 就是渲那段时的 `--start`（成片时间）；结束 = START + 片段时长（脚本自己 ffprobe）；段间重叠会报错。
+- **顺序不能反**：`compose_anim.py`（叠动画）→ `talking-video-post/scripts/captions_cover.py`（烧字幕，字幕压在缩窗画面之上；建议加 `--per-line`）→ `render_visual_aid.py`（最后烧进度条/卡片）。
+- 音频 `-c:a copy` 拷母版，不重编码。静帧图片卡的 `cutaways` 仍走 `render_cutaway.py` / `package_finished_video.py`，不需要本脚本。
+
 ## 什么时候加卡（轻量原则）
 
 - 该加：并列 1/2/3 点、前后对比、流程步骤、需要看一眼才懂的名词、数字清单。标准是「听到记不住、看一眼就懂」。
