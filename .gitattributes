@@ -1,0 +1,9 @@
+# 统一按 LF 存文本，Windows 上也不会因为换行符产生假改动
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.ttf binary
+*.onnx binary
+*.mp4 binary
+*.jpg binary
+*.png binary

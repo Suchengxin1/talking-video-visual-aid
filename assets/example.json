@@ -1,0 +1,28 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 20,
+  "start": 0,
+  "chapters": [
+    {"start": 0, "end": 5, "title": "开场"},
+    {"start": 5, "end": 10, "title": "行业"},
+    {"start": 10, "end": 15, "title": "AI"},
+    {"start": 15, "end": 20, "title": "结论"}
+  ],
+  "cards": [
+    {"start": 0.8, "end": 4.35, "type": "text", "title": "熟人打听", "rows": ["最近跳槽怎么样？", "先了解行业，再看机会"]},
+    {"start": 5.15, "end": 9.95, "type": "text", "title": "行业信息", "rows": ["行业在做什么", "岗位怎么变", "机会在哪里"]},
+    {"start": 10.65, "end": 12.75, "type": "text", "title": "招聘 APP", "rows": ["SAP 流程顾问", "深圳 · 急招"]},
+    {"start": 13.05, "end": 15.65, "type": "text", "title": "AI 冲击", "rows": ["重复工作减少", "判断与流程更重要"]},
+    {"start": 16.25, "end": 20, "type": "text", "title": "三类人", "rows": ["懂流程", "能拍板", "会创新"]}
+  ],
+  "safe_area": {
+    "left_margin": 0.148,
+    "top_margin": 0.065,
+    "right_safe_ratio": 0.78,
+    "bottom_safe_ratio": 0.73,
+    "candidate_rows": [0.065, 0.25, 0.43, 0.57]
+  },
+  "progress": {"y": 0.875, "width": 0.70}
+}

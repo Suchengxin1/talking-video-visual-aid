@@ -1,0 +1,78 @@
+{
+  "_说明": "panel_lib 面板模板示例（940×760 缩窗面板，和 Day7 视频同一套版式）。用法：python scripts/panel_lib.py --config examples/panels_demo.json --id p1 --png out/p1.png 看静帧；渲染走 render_cutaway_anim.py --scene scripts/panel_scene.py --scene-config 本文件 --scene-id p1。所有 rel 都是「相对这一段开始」的秒数，对齐口播时按逐句 start 改。",
+  "panels": [
+    {
+      "id": "p1",
+      "type": "steps",
+      "title": "三步装好画面包",
+      "subtitle": "群收藏下载 → 解压 → 跑一次 setup",
+      "rows": [
+        {"rel": 0.25, "num": "01", "name": "下载两个 zip", "memo": "talking-video-post.zip + talking-video-visual-aid.zip"},
+        {"rel": 2.60, "num": "02", "name": "解压到同一个文件夹", "memo": "两个包要放同级目录"},
+        {"rel": 5.10, "num": "03", "name": "跑一次 setup", "memo": "python scripts/setup.py（约 200MB）"},
+        {"rel": 7.60, "num": "04", "name": "告诉 AI 要哪几张卡", "memo": "卡片内容写进 JSON，它去渲"}
+      ],
+      "note": {"rel": 9.60, "text": "装完先让 AI 交底：能做什么、不能做什么", "y": 600}
+    },
+    {
+      "id": "p2",
+      "type": "list",
+      "title": "这个包能做的 4 样",
+      "subtitle": "都是叠在成片上的包装层",
+      "rows": [
+        ["01", "章节进度条", "讲到哪亮到哪，章节名可改"],
+        ["02", "辅助卡片", "文字 / 图片 / 并排对比 / 大数字"],
+        ["03", "缩窗", "人像缩到右下角，大面板讲细节"],
+        ["04", "动画面板", "填 JSON 就出，编号逐条冒出来"]
+      ],
+      "highlight": "last",
+      "line": {"text": "你正在看的这条，就是它剪的", "y": 516, "size": 36, "col": "YELLOW"}
+    },
+    {
+      "id": "p3",
+      "type": "pills",
+      "title": "省下来的时间可以…",
+      "subtitle": "剪辑里要人盯着的那部分",
+      "intro": [
+        {"rel": 0.30, "text": "减少剪辑里「需要人力参与」的时间", "size": 40, "col": "WHITE", "y": 150},
+        {"rel": 1.40, "text": "省下来的时间，可以拿去：", "size": 34, "col": "YELLOW", "y": 212}
+      ],
+      "chips": [
+        {"rel": 2.60, "text": "去发掘", "col": "GREEN", "fill": "#1A342C"},
+        {"rel": 4.00, "text": "去创作", "col": "CYAN", "fill": "#182C38"},
+        {"rel": 5.40, "text": "去提升自己", "col": "YELLOW", "fill": "#322F1E"}
+      ],
+      "chip_y": 320,
+      "note": {"rel": 6.60, "text": "Day7 完 · 谢谢看到这里", "y": 650}
+    },
+    {
+      "id": "p4",
+      "type": "image",
+      "title": "",
+      "image": "demo_shot.png",
+      "img_x": 30, "img_y": 12, "img_w": 880,
+      "caption": {"text": "我把文件和解压路径一起丢给它", "y": 512, "size": 40, "col": "YELLOW"},
+      "note": {"text": "示意截图 · 用的时候换成你自己的真实截图", "y": 646}
+    },
+    {
+      "id": "p5",
+      "type": "stat",
+      "title": "一条口播到成片",
+      "value": "4 分钟",
+      "note": {"text": "剪停顿 + 字幕 + 封面 + 画面包装 · 全程本地", "y": 470, "size": 30}
+    },
+    {
+      "id": "p6",
+      "type": "list",
+      "marks": "x",
+      "title": "AI 目前还做不到的",
+      "subtitle": "评论区说：AI 剪辑只能做些简单功能",
+      "rows": [
+        ["源源不断的灵感", "像人一样一直有新点子、新角度"],
+        ["替你拍板", "效果满不满意、发不发，得你来定"],
+        ["非常标新立异的风格", "目前来说，AI 很难做到"]
+      ],
+      "box": {"rel": 2.40, "text": "目前来说：AI 很难做到", "y": 430}
+    }
+  ]
+}

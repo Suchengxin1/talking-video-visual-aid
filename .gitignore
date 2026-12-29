@@ -1,0 +1,16 @@
+# 运行时产物与依赖（不进仓库）
+work/
+pylibs/
+__pycache__/
+*.pyc
+*.pyo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 本地渲染产物
+out/
+examples/peek/
+examples/*_preview.png
+vendor/ffmpeg/
